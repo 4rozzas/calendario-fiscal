@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendário Fiscal</title>
+  <meta name="description" content="Gere as obrigações fiscais e os vencimentos do mês para cada empresa da carteira." />
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Calendário Fiscal</h1>
+      <p class="sub">Cadastre as empresas da carteira e veja as guias e declarações que vencem em cada mês, já ajustadas para dias úteis. Os dados ficam salvos só neste navegador.</p>
+    </div>
+    <div class="acoes">
+      <button id="btn-exemplo" class="sec">Carregar exemplo</button>
+      <button id="btn-ics" class="sec">Exportar para agenda (.ics)</button>
+    </div>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button class="aba ativa" data-aba="calendario" role="tab">Calendário</button>
+    <button class="aba" data-aba="empresas" role="tab">Empresas <span id="n-empresas" class="pill"></span></button>
+  </nav>
+
+  <section id="aba-calendario">
+    <div class="barra">
+      <div class="mes-nav">
+        <button id="mes-ant" class="sec" aria-label="Mês anterior">‹</button>
+        <h2 id="titulo-mes"></h2>
+        <button id="mes-prox" class="sec" aria-label="Próximo mês">›</button>
+        <button id="mes-hoje" class="sec">Hoje</button>
+      </div>
+      <select id="filtro-empresa" aria-label="Filtrar empresa"></select>
+    </div>
+    <section class="cards" id="cards"></section>
+    <div class="grade-wrap"><div id="grade" class="grade"></div></div>
+    <h3 id="titulo-lista">Vencimentos do mês</h3>
+    <div id="lista"></div>
+  </section>
+
+  <section id="aba-empresas" hidden>
+    <form id="form-empresa" class="form">
+      <input type="hidden" name="id" />
+      <label>Nome da empresa<input name="nome" required placeholder="Ex.: Padaria Bom Dia Ltda" /></label>
+      <label>Regime
+        <select name="regime">
+          <option value="Simples">Simples Nacional</option>
+          <option value="MEI">MEI</option>
+          <option value="Presumido">Lucro Presumido</option>
+          <option value="Real">Lucro Real</option>
+        </select>
+      </label>
+      <label>UF<input name="uf" maxlength="2" value="SP" required /></label>
+      <label class="check"><input type="checkbox" name="funcionarios" /> Tem funcionários</label>
+      <label class="check"><input type="checkbox" name="icms" /> Contribuinte de ICMS</label>
+      <label class="check"><input type="checkbox" name="iss" /> Presta serviços (ISS)</label>
+      <label>Dia de vencimento do ICMS<input name="diaIcms" type="number" min="1" max="31" value="20" /></label>
+      <label>Dia de vencimento do ISS<input name="diaIss" type="number" min="1" max="31" value="10" /></label>
+      <div class="form-acoes">
+        <button type="submit" id="btn-salvar">Adicionar empresa</button>
+        <button type="button" id="btn-cancelar" class="sec" hidden>Cancelar edição</button>
+      </div>
+    </form>
+    <div id="lista-empresas"></div>
+  </section>
+
+  <footer>Projeto de <a href="https://github.com/4rozzas">Arthur Roza</a>. Os prazos seguem as regras gerais federais e feriados nacionais. Prazos estaduais e municipais variam: confira sempre a legislação local.</footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
